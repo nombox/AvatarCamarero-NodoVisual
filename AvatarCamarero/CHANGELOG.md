@@ -36,5 +36,8 @@ veces la misma versión.
 - Módulo librería KMP con publicaciones JVM (`-jvm`, `.jar`) y Android
   (`-android`, `.aar`) y repositorio `GitHubPackages` configurado con
   credenciales leídas de `gradle.properties` (`gpr.user` / `gpr.key`).
+  Coordenadas de publicación en minúsculas
+  (`es.fwirtz:avatarcamarero:1.0.0`) porque el registro Maven de GitHub
+  Packages no acepta mayúsculas en el nombre del artefacto.
 
 [1.0.0]: https://github.com/Ricardo-alpk/NodoVisualTPV

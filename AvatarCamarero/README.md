@@ -17,8 +17,12 @@ quién atiende con un solo toque.
 ## Coordenadas
 
 ```
-es.fwirtz:AvatarCamarero:1.0.0
+es.fwirtz:avatarcamarero:1.0.0
 ```
+
+> Nota: el nombre del artefacto va en minúsculas porque el registro Maven de
+> GitHub Packages no acepta mayúsculas en el nombre del artefacto (devuelve
+> 422). El módulo/carpeta sigue llamándose `AvatarCamarero`.
 
 ## Parámetros
 
@@ -86,7 +90,7 @@ maven {
 }
 
 // build.gradle.kts del otro proyecto (commonMain.dependencies)
-implementation("es.fwirtz:AvatarCamarero:1.0.0")
+implementation("es.fwirtz:avatarcamarero:1.0.0")
 ```
 
 Con `includeBuild("../NodoVisualTPV")` en el `settings.gradle.kts` del otro

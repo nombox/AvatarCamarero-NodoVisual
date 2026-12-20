@@ -1,3 +1,4 @@
+import org.gradle.api.publish.maven.MavenPublication
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -33,6 +34,14 @@ kotlin {
 }
 
 publishing {
+    // GitHub Packages no acepta mayúsculas en el nombre del artefacto
+    // (https://docs.github.com/packages/working-with-a-github-packages-registry/working-with-the-apache-maven-registry):
+    // "If you use uppercase letters in the artifact name, you'll get a 422
+    // Unprocessable Entity response". Se publican las coordenadas en
+    // minúsculas: es.fwirtz:avatarcamarero:1.0.0
+    publications.withType<MavenPublication>().configureEach {
+        artifactId = artifactId.lowercase()
+    }
     repositories {
         maven {
             name = "GitHubPackages"
