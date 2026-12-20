@@ -79,8 +79,8 @@ Las fotos de ejemplo usadas en la demo están en `docs/`
 
 ```kotlin
 // settings.gradle.kts del otro proyecto (dependencyResolutionManagement)
-mavenLocal() // si se publicó en este mismo ordenador
-// o, si se publicó en GitHub Packages:
+
+// A) El componente ya está publicado en GitHub Packages:
 maven {
     url = uri("https://maven.pkg.github.com/nombox/AvatarCamarero-NodoVisual")
     credentials {
@@ -88,6 +88,11 @@ maven {
         password = providers.gradleProperty("gpr.key").orNull
     }
 }
+
+// B) Alternativa sin GitHub: si publicaste la librería en tu PC
+//    (.\gradlew :AvatarCamarero:publishToMavenLocal):
+mavenLocal()
+```
 
 // build.gradle.kts del otro proyecto (commonMain.dependencies)
 implementation("es.fwirtz:avatarcamarero:1.0.0")
